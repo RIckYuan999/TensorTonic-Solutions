@@ -6,11 +6,4 @@ def sigmoid(x: list | float) -> np.ndarray | float:
     """
 
     x = np.asarray(x, dtype=float)
-
-    z = np.exp(-np.abs(x))
-    
-    out = np.where(x >= 0, 1 / (1 + z), z / (1 + z))
-
-    if out.ndim == 0:
-        return float(out)
-    return out
+    return 1 / (1 + np.exp(-x))
